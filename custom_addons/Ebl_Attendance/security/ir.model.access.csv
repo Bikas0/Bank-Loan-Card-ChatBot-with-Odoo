@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee_info,access_employee_info,model_employee_info,,1,1,1,1
+access_employee_attendance,access_employee_attendance,model_employee_attendance,,1,1,1,1

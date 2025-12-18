@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_bank_loan,access.bank.loan,model_bank_loan,base.group_user,1,1,1,1
+access_bank_card,access.bank.card,model_bank_card,base.group_user,1,1,1,1

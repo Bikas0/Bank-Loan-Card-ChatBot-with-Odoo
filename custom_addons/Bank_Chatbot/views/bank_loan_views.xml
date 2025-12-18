@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ================= Bank Loan List View ================= -->
+        <record id="view_bank_loan_list" model="ir.ui.view">
+            <field name="name">bank.loan.list</field>
+            <field name="model">bank.loan</field>
+            <field name="arch" type="xml">
+                <list string="Loan Applications" editable="bottom">
+                    <field name="person_age"/>
+                    <field name="person_education"/>
+                    <field name="loan_intent"/>
+                    <field name="person_income"/>
+                    <field name="loan_amnt"/>
+                    <field name="loan_int_rate"/>
+                    <field name="required_documents"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ================= Bank Loan Form View ================= -->
+        <record id="view_bank_loan_form" model="ir.ui.view">
+            <field name="name">bank.loan.form</field>
+            <field name="model">bank.loan</field>
+            <field name="arch" type="xml">
+                <form string="Loan Application">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>Loan Application #<field name="id"/></h1>
+                        </div>
+                        <group>
+                            <group string="Personal Information">
+                                <field name="person_age"/>
+                                <field name="person_education"/>
+                                <field name="loan_intent"/>
+                                <field name="person_income"/>
+                            </group>
+                            <group string="Loan Information">
+                                <field name="loan_amnt"/>
+                                <field name="loan_int_rate"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="required_documents" placeholder="List all required documents..."/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ================= Bank Loan Action ================= -->
+        <record id="action_bank_loan_view" model="ir.actions.act_window">
+            <field name="name">Loan Applications</field>
+            <field name="res_model">bank.loan</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- ================= Menus ================= -->
+        <menuitem id="menu_bank_chatbot_root"
+                  name="Bank_Chatbot"
+                  action="action_bank_loan_view"
+                  sequence="10"/>
+
+    </data>
+</odoo>

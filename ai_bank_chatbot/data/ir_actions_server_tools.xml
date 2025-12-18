@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tool: Create Lead (Priority) -->
+    <record id="ir_actions_server_ai_create_lead" model="ir.actions.server">
+        <field name="name">AI Bank Chatbot: Create Lead</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="ai_tool_allow_end_message" eval="True"/>
+        <field name="code">ai['result'] = record.sudo()._ai_create_lead(name, phone, email, interest_type)</field>
+        <field name="model_id" ref="Bank_Chatbot.model_bank_loan"/>
+        <field name="ai_tool_description">## Tool: Create Lead
+Use when the customer expresses INTEREST or INTENT to proceed with a service (loan, card, etc.).
+This is the FIRST step - collect only Name, Phone, and Email. Do NOT ask for loan details like age, income, education, or amount.</field>
+        <field name="ai_tool_schema">
+        {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Full name of the customer"
+                },
+                "phone": {
+                    "type": "string",
+                    "description": "Phone number of the customer"
+                },
+                "email": {
+                    "type": "string",
+                    "description": "Email address of the customer (optional)"
+                },
+                "interest_type": {
+                    "type": "string",
+                    "description": "What the customer is interested in (e.g., 'Medical Loan', 'Credit Card', 'Home Loan')"
+                }
+            },
+            "required": ["name", "phone"],
+            "type": "object"
+        }
+        </field>
+    </record>
+
+    <!-- Tool: Create Loan -->
+    <record id="ir_actions_server_ai_create_loan_application" model="ir.actions.server">
+        <field name="name">AI Bank Chatbot: Create Loan Application</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="ai_tool_allow_end_message" eval="True"/>
+        <field name="code">ai['result'] = record.sudo()._ai_create_loan_application(person_education, person_age, loan_intent, person_income, loan_amnt)</field>
+        <field name="model_id" ref="Bank_Chatbot.model_bank_loan"/>
+        <field name="ai_tool_description">## Tool: Create Loan Application
+Use when the customer wants to apply for a loan and has provided the necessary information.</field>
+        <field name="ai_tool_schema">
+        {
+            "properties": {
+                "person_education": {
+                    "type": "string",
+                    "description": "Education level of the applicant"
+                },
+                "person_age": {
+                    "type": "integer",
+                    "description": "Age of the applicant"
+                },
+                "loan_intent": {
+                    "type": "string",
+                    "description": "Purpose of the loan"
+                },
+                "person_income": {
+                    "type": "number",
+                    "description": "Annual income of the applicant"
+                },
+                "loan_amnt": {
+                    "type": "number",
+                    "description": "Requested loan amount"
+                }
+            },
+            "required": ["person_education", "person_age", "loan_intent", "person_income", "loan_amnt"],
+            "type": "object"
+        }
+        </field>
+    </record>
+
+    <!-- Tool: Search Cards -->
+    <record id="ir_actions_server_ai_search_cards" model="ir.actions.server">
+        <field name="name">AI Bank Chatbot: Search Bank Cards</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="code">ai['result'] = record.sudo()._ai_search_cards(card_type, features, bank_name, max_fees)</field>
+        <field name="model_id" ref="Bank_Chatbot.model_bank_card"/>
+        <field name="ai_tool_description">## Tool: Search Bank Cards
+Use to find bank cards matching specific criteria like type, features, bank name, or fees.</field>
+        <field name="ai_tool_schema">
+        {
+            "properties": {
+                "card_type": {
+                    "type": "string",
+                    "description": "Type of card (e.g., Credit, Debit)"
+                },
+                "features": {
+                    "type": "string",
+                    "description": "Keywords for features (e.g., Rewards, Travel)"
+                },
+                "bank_name": {
+                    "type": "string",
+                    "description": "Name of the bank (e.g., Dhaka Bank)"
+                },
+                "max_fees": {
+                    "type": "string",
+                    "description": "Keywords for fees (e.g., Free, Low)"
+                }
+            },
+            "required": [],
+            "type": "object"
+        }
+        </field>
+    </record>
+
+    <!-- Tool: Search Loans -->
+    <record id="ir_actions_server_ai_search_loans" model="ir.actions.server">
+        <field name="name">AI Bank Chatbot: Search Loans</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="code">ai['result'] = record.sudo()._ai_search_loans(loan_intent)</field>
+        <field name="model_id" ref="Bank_Chatbot.model_bank_loan"/>
+        <field name="ai_tool_description">## Tool: Search Loans
+Use to find information about specific types of loans (e.g., Education, Personal) including interest rates and requirements.</field>
+        <field name="ai_tool_schema">
+        {
+            "properties": {
+                "loan_intent": {
+                    "type": "string",
+                    "description": "The type or intent of the loan (e.g., Education, Medical, Personal)"
+                }
+            },
+            "required": [],
+            "type": "object"
+        }
+        </field>
+    </record>
+
+    <!-- Contextual Action: Sync Bank Data to Agent -->
+    <record id="ir_actions_server_sync_bank_knowledge" model="ir.actions.server">
+        <field name="name">Sync Bank Knowledge Base</field>
+        <field name="model_id" ref="ai.model_ai_agent"/>
+        <field name="binding_model_id" ref="ai.model_ai_agent"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">
+# Helper to trigger sync
+action = env['bank.loan'].sudo().action_sync_bank_knowledge(record.id)
+action = {
+    'type': 'ir.actions.client',
+    'tag': 'display_notification',
+    'params': {
+        'title': 'Bank Knowledge Sync',
+        'message': action,
+        'type': 'success',
+        'sticky': False,
+    }
+}
+        </field>
+    </record>
+</odoo>

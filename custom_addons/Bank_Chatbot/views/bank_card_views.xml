@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ================= Bank Card List View ================= -->
+        <record id="view_bank_card_list" model="ir.ui.view">
+            <field name="name">bank.card.list</field>
+            <field name="model">bank.card</field>
+            <field name="arch" type="xml">
+                <list string="Bank Cards">
+                    <field name="card_type"/>
+                    <field name="card_name"/>
+                    <field name="bank_name"/>
+                    <field name="network"/>
+                    <field name="features"/>
+                    <field name="fees"/>
+                    <field name="limits"/>
+                    <field name="eligibility"/>
+                    <field name="required_documents"/>
+                    <field name="activation_method"/>
+                    <field name="security_features"/>
+                    <field name="blocked_countries"/>
+                    <field name="notes"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ================= Bank Card Form View ================= -->
+        <record id="view_bank_card_form" model="ir.ui.view">
+            <field name="name">bank.card.form</field>
+            <field name="model">bank.card</field>
+            <field name="arch" type="xml">
+                <form string="Bank Card">
+                    <sheet>
+                        <group>
+                            <field name="card_type"/>
+                            <field name="card_name"/>
+                            <field name="bank_name"/>
+                            <field name="network"/>
+                        </group>
+                        <group>
+                            <field name="features"/>
+                            <field name="fees"/>
+                            <field name="limits"/>
+                            <field name="eligibility"/>
+                        </group>
+                        <group>
+                            <field name="required_documents"/>
+                            <field name="activation_method"/>
+                            <field name="security_features"/>
+                            <field name="blocked_countries"/>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ================= Bank Card Action ================= -->
+        <record id="action_bank_card_view" model="ir.actions.act_window">
+            <field name="name">Bank Cards</field>
+            <field name="res_model">bank.card</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- ================= Menus ================= -->
+        <menuitem id="menu_bank_card_root"
+                  name="Bank Cards"
+                  parent="menu_bank_chatbot_root"
+                  sequence="20"
+                  action="action_bank_card_view"/>
+    </data>
+</odoo>
